@@ -1,0 +1,26 @@
+from groq import Groq
+!pip install streamlit streamlit-chat
+
+
+
+def main():
+  api_key = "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"
+  Client = Groq(api_key=api_key)
+
+  prompts = "we have a train "
+
+  # Using one of the specific models listed for this API key
+  response = Client.chat.completions.create(
+      model="qwen/qwen3.8-27b",
+      messages=[{
+          "role": "user",
+          "content": prompts
+      }],
+      max_tokens=100
+  )
+
+  # printing the message
+  print(response.choices[0].message.content)
+
+if __name__ == "__main__":
+  main()
