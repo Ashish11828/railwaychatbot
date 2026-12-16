@@ -1,246 +1,141 @@
-# 🚆 RailwayAI — Generative AI Railway Assistant
+# 🚆 RailwayAI (`railwaychatbot`)
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://railwaychatbot-1-6a52.onrender.com)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?logo=render&logoColor=white)](https://railwaychatbot-1-6a52.onrender.com)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Groq](https://img.shields.io/badge/Powered%20by-Groq-F55036)](https://groq.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Live Demo:** [Launch RailwayAI on Render](https://railwaychatbot-1-6a52.onrender.com)
+An interactive Streamlit chatbot powered by the [Groq](https://groq.com/) API for answering railway-related questions through natural-language conversation.
 
----
-
-## 📖 Overview
-
-**RailwayAI** is a generative AI application designed to simplify access to railway-related information through natural-language conversations.
-
-Built using **Python**, **Streamlit**, and the **Groq API**, the application integrates high-speed, cloud-based Large Language Model (LLM) inference with an interactive conversational interface. This project demonstrates practical implementation of generative AI, REST API integration, secure configuration management, and cloud application deployment.
+**Live App:** [railwaychatbot-1-6a52.onrender.com](https://railwaychatbot-1-6a52.onrender.com)
 
 ---
 
-## ✨ Key Features
+## Features
 
-- **Intelligent Conversational Interface:** Interact with the assistant using natural-language queries.
-- **High-Speed LLM Integration:** Generate contextually relevant responses using Groq-powered inference.
-- **Interactive Web Application:** Clean, responsive, Streamlit-based conversational user interface.
-- **Secure Authentication:** Environment variable-based API key management to protect credentials.
-- **Cloud Deployment:** Hosted on Render for seamless browser-based accessibility.
-- **Configurable Inference:** Customizable model selection and response token parameters.
+- **Conversational Web UI** — Clean Streamlit chat interface built with `st.chat_input` and `st.chat_message`.
+- **Fast LLM Inference** — Uses the official `groq` Python SDK with `qwen/qwen3.8-27b` for low-latency responses (up to 1,024 output tokens).
+- **Environment-Based Secrets** — Reads `GROQ_API_KEY` from the runtime environment so credentials stay out of source code.
+- **Cloud Hosted** — Deployed on Render for instant browser access without local setup.
 
 ---
 
-## 🛠️ Technology Stack
+## Tech Stack
 
-| Technology | Implementation |
+| Layer | Technology |
 | --- | --- |
-| **Python** | Core application logic |
-| **Groq API** | Cloud-based LLM inference |
-| **Large Language Models** | Natural-language understanding and generation |
-| **Streamlit** | Interactive conversational web interface |
-| **Render** | Cloud hosting and continuous deployment |
-| **Git & GitHub** | Version control and source code management |
-| **Environment Variables** | Secure credential configuration |
+| Language | Python 3.10+ |
+| Frontend / App Framework | [Streamlit](https://streamlit.io/) |
+| LLM Inference | [Groq API](https://groq.com/) (`qwen/qwen3.8-27b`) |
+| Hosting | [Render](https://render.com/) |
 
 ---
 
-## 🏗️ System Architecture
-
-```text
-┌──────────────────────────┐
-│          User            │
-└────────────┬─────────────┘
-             │
-       Natural Language
-             │
-             ▼
-┌──────────────────────────┐
-│   Streamlit Interface    │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│    Python Application    │
-│    Request Processing    │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│        Groq API          │
-│      LLM Inference       │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│   AI-Generated Response  │
-└────────────┬─────────────┘
-             │
-             ▼
-       User Interface
-```
-
----
-
-## ⚙️ Application Workflow
-
-1. **User Input:** The user submits a railway-related question through the Streamlit interface.
-2. **Request Construction:** The Python application processes the input and constructs an inference request.
-3. **API Transmission:** The request is securely transmitted to the Groq API via the Groq SDK.
-4. **LLM Generation:** The configured Large Language Model processes the prompt and generates a response.
-5. **Display Output:** The application renders the generated response back to the user in the conversational UI.
-
----
-
-## 📂 Repository Structure
+## Project Structure
 
 ```text
 railwaychatbot/
-├── app.py              # Main application logic and LLM integration
-├── requirements.txt    # Python dependency configuration
+├── app.py              # Main Streamlit chat application & Groq API integration
+├── requirements.txt    # Python dependency file
+├── .gitignore          # Git ignore rules
 ├── LICENSE             # MIT License
 └── README.md           # Project documentation
 ```
 
 ---
 
-## 🚀 Getting Started
+## Quickstart (Local)
 
-### Prerequisites
-
-- Python 3.10 or later
-- Groq API account ([Sign up on Groq Console](https://console.groq.com))
-- Git
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Ashish11828/railwaychatbot.git
 cd railwaychatbot
 ```
 
-### 2. Install Dependencies
+### 2. Create a virtual environment and install dependencies
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate   # On Windows: .venv\Scripts\activate
 pip install streamlit groq
 ```
 
-*(Alternatively, if dependencies are listed in `requirements.txt`: `pip install -r requirements.txt`)*
+### 3. Set your Groq API key
 
-### 3. Configure the API Key
-
-Generate an API key from the [Groq Console](https://console.groq.com/keys) and set it as an environment variable:
-
-**Windows (PowerShell):**
-
-```powershell
-$env:GROQ_API_KEY="your_api_key_here"
-```
+Create an API key in the [Groq Console](https://console.groq.com/keys) and export it as an environment variable:
 
 **Linux / macOS:**
 
 ```bash
-export GROQ_API_KEY="your_api_key_here"
+export GROQ_API_KEY="your_groq_api_key"
+```
+
+**Windows (PowerShell):**
+
+```powershell
+$env:GROQ_API_KEY="your_groq_api_key"
 ```
 
 > [!WARNING]
-> **Security Note:** Never hardcode or commit your API credentials to GitHub.
+> Never hardcode API keys in source files or commit them to version control.
 
-### 4. Launch the Application
+### 4. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-Once running, access the local application in your browser at:
-
-```text
-http://localhost:8501
-```
+Open [http://localhost:8501](http://localhost:8501) in your browser.
 
 ---
 
-## ☁️ Cloud Deployment
+## Configuration
 
-RailwayAI is deployed and hosted on **Render**.
-
-### Deployment Configuration
-
-| Parameter | Configuration |
-| --- | --- |
-| **Runtime** | Python |
-| **Deployment Platform** | Render |
-| **Source Branch** | `main` |
-| **Application Framework** | Streamlit |
-| **Authentication** | Environment Variables (`GROQ_API_KEY`) |
-
-**Build Command:**
-
-```bash
-pip install streamlit groq
-```
-
-**Start Command:**
-
-```bash
-streamlit run app.py --server.port $PORT --server.address 0.0.0.0
-```
-
-**Live Application URL:** <https://railwaychatbot-1-6a52.onrender.com>
+| Setting | Location | Value / Description |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Environment variable | Required. Your Groq API key (`os.environ["GROQ_API_KEY"]`). |
+| `model` | `app.py` | Default: `qwen/qwen3.8-27b`. Can be updated to any supported Groq chat model. |
+| `max_tokens` | `app.py` | Default: `1024`. Maximum tokens generated per reply. |
 
 ---
 
-## 🔐 Security
+## Deployment (Render)
 
-- API credentials are retrieved dynamically from system environment variables.
-- Authentication secrets are excluded from the application source code and version control.
-- All LLM inference requests are handled securely through the official Groq SDK.
-- Production credentials are managed via Render's encrypted environment settings.
+To deploy your own instance on [Render](https://dashboard.render.com) as a **Web Service**:
 
----
-
-## 💡 Engineering Competencies
-
-This project demonstrates hands-on experience in:
-
-- Generative AI application development
-- Large Language Model (LLM) integration
-- REST API consumption & SDK usage
-- Python application development
-- Prompt engineering
-- Cloud-based inference optimization
-- Interactive UI/UX development with Streamlit
-- Environment & secrets configuration management
-- Cloud application deployment (PaaS)
-- Git-based source control
+- **Runtime:** `Python 3`
+- **Branch:** `main`
+- **Build Command:**
+  ```bash
+  pip install streamlit groq
+  ```
+- **Start Command:**
+  ```bash
+  streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+  ```
+- **Environment Variable:** Set `GROQ_API_KEY` to your Groq API key in the Render dashboard.
 
 ---
 
-## 🗺️ Development Roadmap
+## Roadmap
 
-- [x] Python application development
-- [x] Groq API integration
-- [x] Streamlit conversational interface
-- [x] Environment-based authentication
-- [x] Render cloud deployment
-- [ ] Improved API error handling and rate-limit management
-- [ ] Persistent conversation memory across sessions
-- [ ] Retrieval-Augmented Generation (RAG) for official railway rulebooks/manuals
-- [ ] Vector database integration
-- [ ] Real-time railway data integration (live train status, PNR, schedules)
-- [ ] Decoupled FastAPI backend
-- [ ] Docker containerization
-- [ ] Automated testing and CI/CD pipelines
-- [ ] Multilingual conversational support
+- [ ] Multi-turn conversation history using `st.session_state`
+- [ ] Streaming token responses in the chat UI
+- [ ] Sidebar controls for model selection, temperature, and system prompt
+- [ ] Graceful error handling for missing API keys and rate limits
+- [ ] Populate `requirements.txt` and add a `render.yaml` Blueprint
+- [ ] Retrieval-Augmented Generation (RAG) and live railway schedule/PNR data integration
 
 ---
 
-## 📄 License
+## Disclaimer
 
-This project is licensed under the [MIT License](LICENSE).
+This is an independent educational project and is not affiliated with or endorsed by Indian Railways or IRCTC. AI-generated responses may be inaccurate or outdated—always verify schedules, fares, and ticket availability on official railway platforms.
 
 ---
 
-## ⚠️ Disclaimer
+## License
 
-> [!NOTE]
-> RailwayAI is an independent educational and research project. It is not affiliated with, endorsed by, or connected to Indian Railways or IRCTC.
->
-> AI-generated responses may occasionally contain inaccuracies or outdated information. Users should always consult official railway platforms for verified schedules, fares, ticket availability, and bookings.
+Licensed under the [MIT License](LICENSE).
