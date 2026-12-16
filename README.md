@@ -1,10 +1,6 @@
 🚆 RailwayAI — Generative AI Railway Assistant
 
-"Python" (https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-"Streamlit" (https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?logo=streamlit&logoColor=white)
-"Groq" (https://img.shields.io/badge/Groq-LLM_Inference-F55036)
-"Render" (https://img.shields.io/badge/Render-Cloud_Deployment-46E3B7?logo=render)
-"Generative AI" (https://img.shields.io/badge/Generative_AI-LLM-8A2BE2)
+
 
 An intelligent, cloud-deployed conversational AI assistant powered by Large Language Models and Groq inference.
 
